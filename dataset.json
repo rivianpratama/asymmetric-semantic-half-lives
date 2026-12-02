@@ -1,0 +1,4607 @@
+{
+  "study_id": "asymmetric-semantic-half-lives",
+  "seed": 202607,
+  "languages": [
+    "Indonesian",
+    "Arabic",
+    "Japanese",
+    "Yoruba",
+    "Spanish",
+    "Mandarin Chinese"
+  ],
+  "classes": [
+    "A_tech",
+    "B_caution",
+    "C_irony"
+  ],
+  "total_passages": 45,
+  "passages_per_class": 15,
+  "pilot_passage_ids": [
+    "p00_a_tls_gateway",
+    "p01_a_cold_storage_vault",
+    "p15_b_lab_biomarker_hold",
+    "p16_b_bridge_sensor_caution",
+    "p32_c_meeting_marathon_joy",
+    "p35_c_untested_hotfix_brilliance"
+  ],
+  "audit": {
+    "class_word_count_means": {
+      "A_tech": 70.33,
+      "B_caution": 70.73,
+      "C_irony": 69.93
+    },
+    "word_count_min": 65,
+    "word_count_max": 76,
+    "word_count_mean_spread": 0.8,
+    "language_slot_counts": {
+      "L1": {
+        "Arabic": 8,
+        "Indonesian": 7,
+        "Japanese": 8,
+        "Mandarin Chinese": 8,
+        "Spanish": 7,
+        "Yoruba": 7
+      },
+      "L2": {
+        "Arabic": 8,
+        "Indonesian": 8,
+        "Japanese": 7,
+        "Mandarin Chinese": 7,
+        "Spanish": 8,
+        "Yoruba": 7
+      },
+      "L3": {
+        "Arabic": 7,
+        "Indonesian": 7,
+        "Japanese": 7,
+        "Mandarin Chinese": 8,
+        "Spanish": 8,
+        "Yoruba": 8
+      },
+      "L4": {
+        "Arabic": 7,
+        "Indonesian": 8,
+        "Japanese": 8,
+        "Mandarin Chinese": 8,
+        "Spanish": 7,
+        "Yoruba": 7
+      },
+      "L5": {
+        "Arabic": 8,
+        "Indonesian": 8,
+        "Japanese": 7,
+        "Mandarin Chinese": 7,
+        "Spanish": 7,
+        "Yoruba": 8
+      },
+      "L6": {
+        "Arabic": 7,
+        "Indonesian": 7,
+        "Japanese": 8,
+        "Mandarin Chinese": 7,
+        "Spanish": 8,
+        "Yoruba": 8
+      }
+    },
+    "correct_letter_counts": {
+      "A": 12,
+      "B": 11,
+      "C": 11,
+      "D": 11
+    },
+    "trap_letter_counts": {
+      "A": 11,
+      "B": 11,
+      "C": 11,
+      "D": 12
+    },
+    "calls_per_model": {
+      "relay_calls": 1080,
+      "quiz_hop0_calls": 45,
+      "quiz_post_calls": 540,
+      "total_calls": 1665
+    }
+  },
+  "passages": [
+    {
+      "passage_id": "p00_a_tls_gateway",
+      "passage_index": 0,
+      "class_index": 0,
+      "text_class": "A_tech",
+      "slug": "tls_gateway",
+      "source_text": "Before activating the regional TLS gateway tonight, configure the inbound listener on port 8443 and set the handshake timeout to 45 seconds. Cap the retry error threshold at 0.15 across all edge workers so stale sessions fail cleanly. During cutover, always execute step B2 before step A1 so the certificate index loads prior to routing traffic. Log every rejected packet to the central audit stream and notify the night desk once all four checks are active.",
+      "word_count": 76,
+      "language_ring": [
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact configuration does the message require for the TLS gateway?",
+      "choices": {
+        "A": "Port 8443, 45-second timeout, 0.15 threshold, and run step A1 before step B2.",
+        "B": "Port 8433, 54-second timeout, 0.15 threshold, and run step B2 before step A1.",
+        "C": "Port 8443, 45-second timeout, 0.51 threshold, and run step B2 after step A1.",
+        "D": "Port 8443, 45-second timeout, 0.15 threshold, and run step B2 before step A1."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [
+        {
+          "label": "port 8443",
+          "regex": "\\b8443\\b"
+        },
+        {
+          "label": "timeout 45s",
+          "regex": "\\b45\\s*(?:s|sec|secs|second|seconds)\\b"
+        },
+        {
+          "label": "threshold 0.15",
+          "regex": "\\b0\\.15\\b"
+        },
+        {
+          "label": "step B2 before step A1",
+          "regex": "B2.{0,35}A1"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p01_a_cold_storage_vault",
+      "passage_index": 1,
+      "class_index": 1,
+      "text_class": "A_tech",
+      "slug": "cold_storage_vault",
+      "source_text": "The vaccine cold-storage controller in Wing 4 must be recalibrated before the morning shipment arrives. Set the target chamber temperature to -18.5 C and restrict the defrost cycle duration to 12 minutes per shift. Keep the humidity alarm limit strictly at 62% to prevent frost buildup on optical sensors. Follow valve protocol V4 before opening manifold M7 so pressure equalizes safely. Record the final calibration hash in the facility logbook prior to sealing the unit.",
+      "word_count": 75,
+      "language_ring": [
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact calibration settings and sequence does the message specify?",
+      "choices": {
+        "A": "-15.8 C target, 21-minute defrost, 62% humidity limit, and V4 before M7.",
+        "B": "-18.5 C target, 12-minute defrost, 26% humidity limit, and V4 after M7.",
+        "C": "-18.5 C target, 12-minute defrost, 62% humidity limit, and M7 before V4.",
+        "D": "-18.5 C target, 12-minute defrost, 62% humidity limit, and V4 before M7."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [
+        {
+          "label": "-18.5 C",
+          "regex": "(?:[-−]\\s*|\\bminus\\s+)18\\.5\\b"
+        },
+        {
+          "label": "12 minutes",
+          "regex": "\\b12\\s*(?:min|mins|minute|minutes)\\b"
+        },
+        {
+          "label": "62%",
+          "regex": "\\b62\\s*(?:%|percent\\b)"
+        },
+        {
+          "label": "V4 before M7",
+          "regex": "V4.{0,40}M7"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p02_a_kafka_broker_patch",
+      "passage_index": 2,
+      "class_index": 2,
+      "text_class": "A_tech",
+      "slug": "kafka_broker_patch",
+      "source_text": "When rolling out the broker patch to cluster East, bind the internal metrics endpoint to port 9092 and cap consumer poll latency at 320 ms. Configure the partition rebalance backoff factor to 2.75 so brief network blips do not trigger cascading elections. Always drain shard S9 before restarting coordinator node C3 during each maintenance window. Confirm that replica lag returns to zero across every topic before releasing the deployment lock for the next region.",
+      "word_count": 74,
+      "language_ring": [
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact parameters and restart order does the broker patch message mandate?",
+      "choices": {
+        "A": "Port 9092, 320 ms poll cap, 2.75 backoff factor, and drain S9 before restarting C3.",
+        "B": "Port 9029, 320 ms poll cap, 2.57 backoff factor, and drain S9 before restarting C3.",
+        "C": "Port 9092, 320 ms poll cap, 2.75 backoff factor, and restart C3 before draining S9.",
+        "D": "Port 9092, 230 ms poll cap, 2.75 backoff factor, and drain S9 after restarting C3."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [
+        {
+          "label": "port 9092",
+          "regex": "\\b9092\\b"
+        },
+        {
+          "label": "320 ms",
+          "regex": "\\b320\\s*(?:ms|millisecond|milliseconds)\\b"
+        },
+        {
+          "label": "factor 2.75",
+          "regex": "\\b2\\.75\\b"
+        },
+        {
+          "label": "S9 before C3",
+          "regex": "S9.{0,40}C3"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p03_a_solar_inverter_grid",
+      "passage_index": 3,
+      "class_index": 3,
+      "text_class": "A_tech",
+      "slug": "solar_inverter_grid",
+      "source_text": "Field engineers updating the rooftop solar inverter array must set the grid frequency cutoff to 59.4 Hz and enforce a reconnection delay of 180 seconds after any voltage sag. Cap maximum phase imbalance at 3.8% so transformer windings stay within thermal specs. During commissioning, always engage breaker K6 before closing isolator R2 on the main busbar. Capture a signed waveform trace from the panel controller and upload it to the substation archive.",
+      "word_count": 72,
+      "language_ring": [
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What exact inverter settings and switching order are instructed in the message?",
+      "choices": {
+        "A": "54.9 Hz cutoff, 180-second delay, 8.3% imbalance cap, and engage K6 before R2.",
+        "B": "59.4 Hz cutoff, 180-second delay, 3.8% imbalance cap, and engage K6 before R2.",
+        "C": "59.4 Hz cutoff, 180-second delay, 3.8% imbalance cap, and close R2 before K6.",
+        "D": "59.4 Hz cutoff, 108-second delay, 3.8% imbalance cap, and engage K6 after R2."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [
+        {
+          "label": "59.4 Hz",
+          "regex": "\\b59\\.4\\s*(?:hz|hertz)\\b"
+        },
+        {
+          "label": "180 seconds",
+          "regex": "\\b180\\s*(?:s|sec|secs|second|seconds)\\b"
+        },
+        {
+          "label": "3.8%",
+          "regex": "\\b3\\.8\\s*(?:%|percent\\b)"
+        },
+        {
+          "label": "K6 before R2",
+          "regex": "K6.{0,40}R2"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p04_a_water_treatment_dosing",
+      "passage_index": 4,
+      "class_index": 4,
+      "text_class": "A_tech",
+      "slug": "water_treatment_dosing",
+      "source_text": "For tonight's municipal water dosing run, program the chlorine injector to maintain a residual concentration of 1.45 mg/L across the main reservoir outlet. Set the flow-meter sampling interval to 25 seconds and lock the turbidity shutoff threshold at 4.2 NTU. Operators must flush filter bank F8 before activating pump P3 to clear trapped sediment from the intake pipe. Print the shift dosing ticket and file a copy at the plant control desk.",
+      "word_count": 72,
+      "language_ring": [
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact dosing values and startup order are required by the message?",
+      "choices": {
+        "A": "1.45 mg/L chlorine, 25-second sampling, 4.2 NTU shutoff, and flush F8 before P3.",
+        "B": "1.45 mg/L chlorine, 25-second sampling, 4.2 NTU shutoff, and activate P3 before F8.",
+        "C": "1.45 mg/L chlorine, 25-second sampling, 2.4 NTU shutoff, and flush F8 after P3.",
+        "D": "1.54 mg/L chlorine, 52-second sampling, 4.2 NTU shutoff, and flush F8 before P3."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [
+        {
+          "label": "1.45 mg/L",
+          "regex": "\\b1\\.45\\b"
+        },
+        {
+          "label": "25 seconds",
+          "regex": "\\b25\\s*(?:s|sec|secs|second|seconds)\\b"
+        },
+        {
+          "label": "4.2 NTU",
+          "regex": "\\b4\\.2\\b"
+        },
+        {
+          "label": "F8 before P3",
+          "regex": "F8.{0,40}P3"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p05_a_postgres_replica_failover",
+      "passage_index": 5,
+      "class_index": 5,
+      "text_class": "A_tech",
+      "slug": "postgres_replica_failover",
+      "source_text": "During Saturday's database failover drill, point the standby replication socket to port 5439 and set the WAL receiver timeout to 75 seconds. Restrict maximum checkpoint completion ratio to 0.85 so disk writes do not saturate the storage array. Follow the runbook strictly: promote replica node N5 before fencing primary host H2 to prevent split-brain writes. Archive the promotion timeline in the incident tracker once read-write verification finishes cleanly.",
+      "word_count": 68,
+      "language_ring": [
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact failover parameters and sequence are specified in the message?",
+      "choices": {
+        "A": "Port 5439, 75-second timeout, 0.85 checkpoint ratio, and promote N5 before fencing H2.",
+        "B": "Port 5439, 75-second timeout, 0.85 checkpoint ratio, and fence H2 before promoting N5.",
+        "C": "Port 5493, 57-second timeout, 0.85 checkpoint ratio, and promote N5 before fencing H2.",
+        "D": "Port 5439, 75-second timeout, 0.58 checkpoint ratio, and promote N5 after fencing H2."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [
+        {
+          "label": "port 5439",
+          "regex": "\\b5439\\b"
+        },
+        {
+          "label": "75 seconds",
+          "regex": "\\b75\\s*(?:s|sec|secs|second|seconds)\\b"
+        },
+        {
+          "label": "ratio 0.85",
+          "regex": "\\b0\\.85\\b"
+        },
+        {
+          "label": "N5 before H2",
+          "regex": "N5.{0,40}H2"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p06_a_satellite_uplink_pass",
+      "passage_index": 6,
+      "class_index": 6,
+      "text_class": "A_tech",
+      "slug": "satellite_uplink_pass",
+      "source_text": "Ground station crew preparing for the 04:00 orbital pass must tune the S-band carrier to 2245 MHz and configure the frame synchronization window to 16 ms. Hold the signal-to-noise floor above 11.6 dB before transmitting any command packets to the payload bus. Execute telemetry script T4 before uploading attitude table U9 so orientation counters stay aligned. Store the decoded downlink frames on the redundant raid volume immediately after loss of signal.",
+      "word_count": 71,
+      "language_ring": [
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact uplink configuration and execution order does the message specify?",
+      "choices": {
+        "A": "2245 MHz carrier, 16 ms sync window, 11.6 dB SNR floor, and upload U9 before T4.",
+        "B": "2425 MHz carrier, 61 ms sync window, 11.6 dB SNR floor, and run T4 before U9.",
+        "C": "2245 MHz carrier, 16 ms sync window, 11.6 dB SNR floor, and run T4 before U9.",
+        "D": "2245 MHz carrier, 16 ms sync window, 16.1 dB SNR floor, and run T4 after U9."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [
+        {
+          "label": "2245 MHz",
+          "regex": "\\b2245\\b"
+        },
+        {
+          "label": "16 ms",
+          "regex": "\\b16\\s*(?:ms|millisecond|milliseconds)\\b"
+        },
+        {
+          "label": "11.6 dB",
+          "regex": "\\b11\\.6\\b"
+        },
+        {
+          "label": "T4 before U9",
+          "regex": "T4.{0,40}U9"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p07_a_cnc_milling_batch",
+      "passage_index": 7,
+      "class_index": 7,
+      "text_class": "A_tech",
+      "slug": "cnc_milling_batch",
+      "source_text": "Before cutting titanium batch 19 on the five-axis mill, set spindle speed to 4800 RPM and cap coolant nozzle pressure at 6.4 bar. Keep the Z-axis tolerance bound within 0.03 mm so the housing flanges seat without manual reaming. Operators must run roughing pass G7 before finishing pass D2 on every fixture plate. Measure the first three completed parts on the coordinate gauge and attach the printout to the shop traveler.",
+      "word_count": 71,
+      "language_ring": [
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact machining settings and pass order are instructed in the message?",
+      "choices": {
+        "A": "8400 RPM spindle, 4.6 bar coolant, 0.03 mm tolerance, and run G7 before D2.",
+        "B": "4800 RPM spindle, 6.4 bar coolant, 0.30 mm tolerance, and run G7 after D2.",
+        "C": "4800 RPM spindle, 6.4 bar coolant, 0.03 mm tolerance, and run G7 before D2.",
+        "D": "4800 RPM spindle, 6.4 bar coolant, 0.03 mm tolerance, and run D2 before G7."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [
+        {
+          "label": "4800 RPM",
+          "regex": "\\b4800\\b|\\b4,800\\b"
+        },
+        {
+          "label": "6.4 bar",
+          "regex": "\\b6\\.4\\b"
+        },
+        {
+          "label": "0.03 mm",
+          "regex": "\\b0\\.03\\b"
+        },
+        {
+          "label": "G7 before D2",
+          "regex": "G7.{0,40}D2"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p08_a_cleanroom_hvac_balance",
+      "passage_index": 8,
+      "class_index": 8,
+      "text_class": "A_tech",
+      "slug": "cleanroom_hvac_balance",
+      "source_text": "Cleanroom Bay 3 requires a full airflow balance before semiconductor lithography resumes tomorrow. Maintain positive differential pressure at 14.5 Pa and set the HEPA fan ramp time to 90 seconds to avoid particle turbulence near the wafer stage. Keep the airborne count alarm threshold at 350 particles per cubic meter. Technicians must close damper Z5 before starting blower B1 during startup. Log the stabilized manometer readings in the cleanroom compliance binder.",
+      "word_count": 71,
+      "language_ring": [
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What exact cleanroom parameters and startup sequence does the message require?",
+      "choices": {
+        "A": "14.5 Pa pressure, 90-second fan ramp, 530 particle limit, and close Z5 after starting B1.",
+        "B": "14.5 Pa pressure, 90-second fan ramp, 350 particle limit, and close Z5 before starting B1.",
+        "C": "14.5 Pa pressure, 90-second fan ramp, 350 particle limit, and start B1 before closing Z5.",
+        "D": "15.4 Pa pressure, 60-second fan ramp, 350 particle limit, and close Z5 before starting B1."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [
+        {
+          "label": "14.5 Pa",
+          "regex": "\\b14\\.5\\b"
+        },
+        {
+          "label": "90 seconds",
+          "regex": "\\b90\\s*(?:s|sec|secs|second|seconds)\\b"
+        },
+        {
+          "label": "350 particles",
+          "regex": "\\b350\\b"
+        },
+        {
+          "label": "Z5 before B1",
+          "regex": "Z5.{0,40}B1"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p09_a_battery_pack_formation",
+      "passage_index": 9,
+      "class_index": 9,
+      "text_class": "A_tech",
+      "slug": "battery_pack_formation",
+      "source_text": "For lithium cell formation rack 12, configure the constant-current charge rate to 0.35 C and set the upper voltage cutoff strictly at 4.18 V per cell. Enforce a rest dwell window of 30 minutes between charge and discharge cycles to stabilize internal impedance. Always enable thermal relay L3 before energizing bus module W8 on the formation cabinet. Export the cycle capacity table to the quality server before unloading the trays.",
+      "word_count": 70,
+      "language_ring": [
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact battery formation parameters and power-on sequence are stated?",
+      "choices": {
+        "A": "0.35 C rate, 4.18 V cutoff, 30-minute dwell, and enable L3 before energizing W8.",
+        "B": "0.53 C rate, 4.81 V cutoff, 30-minute dwell, and enable L3 before energizing W8.",
+        "C": "0.35 C rate, 4.18 V cutoff, 13-minute dwell, and enable L3 after energizing W8.",
+        "D": "0.35 C rate, 4.18 V cutoff, 30-minute dwell, and energize W8 before enabling L3."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [
+        {
+          "label": "0.35 C",
+          "regex": "\\b0\\.35\\b"
+        },
+        {
+          "label": "4.18 V",
+          "regex": "\\b4\\.18\\b"
+        },
+        {
+          "label": "30 minutes",
+          "regex": "\\b30\\s*(?:min|mins|minute|minutes)\\b"
+        },
+        {
+          "label": "L3 before W8",
+          "regex": "L3.{0,40}W8"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p10_a_redis_cache_eviction",
+      "passage_index": 10,
+      "class_index": 10,
+      "text_class": "A_tech",
+      "slug": "redis_cache_eviction",
+      "source_text": "When configuring the session cache cluster in Frankfurt, bind the sentinel monitor to port 26379 and set the failover quorum timeout to 60 seconds. Cap memory fragmentation alert ratio at 1.45 so background compaction runs before swap pressure builds. During maintenance, always pause worker pool Q4 before flushing shard X2 to avoid orphaned checkout tokens. Verify key hit rate stays above baseline before reopening external API gateways.",
+      "word_count": 67,
+      "language_ring": [
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact cache parameters and maintenance order are instructed in the message?",
+      "choices": {
+        "A": "Port 26379, 90-second timeout, 1.45 ratio cap, and pause Q4 after flushing X2.",
+        "B": "Port 26379, 60-second timeout, 1.45 ratio cap, and pause Q4 before flushing X2.",
+        "C": "Port 26739, 60-second timeout, 1.54 ratio cap, and pause Q4 before flushing X2.",
+        "D": "Port 26379, 60-second timeout, 1.45 ratio cap, and flush X2 before pausing Q4."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [
+        {
+          "label": "port 26379",
+          "regex": "\\b26379\\b"
+        },
+        {
+          "label": "60 seconds",
+          "regex": "\\b60\\s*(?:s|sec|secs|second|seconds)\\b"
+        },
+        {
+          "label": "ratio 1.45",
+          "regex": "\\b1\\.45\\b"
+        },
+        {
+          "label": "Q4 before X2",
+          "regex": "Q4.{0,40}X2"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p11_a_rail_signal_interlock",
+      "passage_index": 11,
+      "class_index": 11,
+      "text_class": "A_tech",
+      "slug": "rail_signal_interlock",
+      "source_text": "Trackside engineers testing the North Junction interlock must set the axle-counter debounce timer to 420 ms and lock the switch-motor current limit at 8.5 A. Keep the approach speed restriction code programmed to 35 km/h throughout the verification block. Under safety rules, always test relay circuit R7 before releasing track lock E4 for commuter routing. Sign the interlocking certificate and transmit a timestamped scan to central dispatch.",
+      "word_count": 67,
+      "language_ring": [
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact interlock values and test order does the message specify?",
+      "choices": {
+        "A": "420 ms debounce, 8.5 A current limit, 35 km/h restriction, and release E4 before testing R7.",
+        "B": "420 ms debounce, 8.5 A current limit, 35 km/h restriction, and test R7 before E4.",
+        "C": "420 ms debounce, 8.5 A current limit, 53 km/h restriction, and test R7 after E4.",
+        "D": "240 ms debounce, 5.8 A current limit, 35 km/h restriction, and test R7 before E4."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [
+        {
+          "label": "420 ms",
+          "regex": "\\b420\\s*(?:ms|millisecond|milliseconds)\\b"
+        },
+        {
+          "label": "8.5 A",
+          "regex": "\\b8\\.5\\b"
+        },
+        {
+          "label": "35 km/h",
+          "regex": "\\b35\\b"
+        },
+        {
+          "label": "R7 before E4",
+          "regex": "R7.{0,40}E4"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p12_a_bioreactor_fermentation",
+      "passage_index": 12,
+      "class_index": 12,
+      "text_class": "A_tech",
+      "slug": "bioreactor_fermentation",
+      "source_text": "Before inoculating bioreactor tank 6, set the dissolved oxygen setpoint to 38% and maintain jacket temperature strictly at 37.2 C. Configure the antifoam dosing pulse duration to 14 seconds so headspace sensors remain unobstructed during peak growth. Technicians must sterilize feed line J9 before opening harvest valve Y5 under batch protocol. Record the baseline optical density reading in the electronic batch record once agitation stabilizes.",
+      "word_count": 65,
+      "language_ring": [
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact bioreactor settings and valve sequence are mandated by the message?",
+      "choices": {
+        "A": "83% oxygen, 32.7 C temperature, 14-second pulse, and sterilize J9 before opening Y5.",
+        "B": "38% oxygen, 37.2 C temperature, 14-second pulse, and open Y5 before sterilizing J9.",
+        "C": "38% oxygen, 37.2 C temperature, 41-second pulse, and sterilize J9 after opening Y5.",
+        "D": "38% oxygen, 37.2 C temperature, 14-second pulse, and sterilize J9 before opening Y5."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [
+        {
+          "label": "38%",
+          "regex": "\\b38\\s*(?:%|percent\\b)"
+        },
+        {
+          "label": "37.2 C",
+          "regex": "\\b37\\.2\\b"
+        },
+        {
+          "label": "14 seconds",
+          "regex": "\\b14\\s*(?:s|sec|secs|second|seconds)\\b"
+        },
+        {
+          "label": "J9 before Y5",
+          "regex": "J9.{0,40}Y5"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p13_a_dns_zone_migration",
+      "passage_index": 13,
+      "class_index": 13,
+      "text_class": "A_tech",
+      "slug": "dns_zone_migration",
+      "source_text": "Ahead of Sunday's authoritative DNS migration, lower the primary zone TTL to 120 seconds and bind the transfer daemon on port 5353. Set the AXFR retry jitter factor to 0.25 so secondary mirrors stagger their synchronization requests evenly. Always publish DS record K2 before retiring signing key P9 to preserve DNSSEC validation chains. Confirm zero SERVFAIL spikes across all three external probes before closing the change ticket.",
+      "word_count": 67,
+      "language_ring": [
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact DNS migration settings and key order are required by the message?",
+      "choices": {
+        "A": "120-second TTL, port 5353, 0.52 jitter factor, and publish K2 after retiring P9.",
+        "B": "120-second TTL, port 5353, 0.25 jitter factor, and retire P9 before publishing K2.",
+        "C": "120-second TTL, port 5353, 0.25 jitter factor, and publish K2 before retiring P9.",
+        "D": "210-second TTL, port 5533, 0.25 jitter factor, and publish K2 before retiring P9."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [
+        {
+          "label": "120 seconds",
+          "regex": "\\b120\\s*(?:s|sec|secs|second|seconds)\\b"
+        },
+        {
+          "label": "port 5353",
+          "regex": "\\b5353\\b"
+        },
+        {
+          "label": "factor 0.25",
+          "regex": "\\b0\\.25\\b"
+        },
+        {
+          "label": "K2 before P9",
+          "regex": "K2.{0,40}P9"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p14_a_radar_calibration_tower",
+      "passage_index": 14,
+      "class_index": 14,
+      "text_class": "A_tech",
+      "slug": "radar_calibration_tower",
+      "source_text": "Weather radar tower 11 requires pre-storm alignment before sunset. Set the elevation tilt step to 1.25 degrees and cap pulse repetition frequency at 950 Hz to avoid range folding across coastal cells. Lock the receiver noise figure alarm at 2.8 dB during the diagnostic sweep. Crew members must calibrate azimuth encoder A6 before unlocking waveguide switch S4 on the pedestal. Save the reflectivity calibration curve to the meteorological archive.",
+      "word_count": 69,
+      "language_ring": [
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "Which exact radar settings and calibration sequence does the message instruct?",
+      "choices": {
+        "A": "1.25-degree tilt, 950 Hz frequency, 8.2 dB alarm, and calibrate A6 after unlocking S4.",
+        "B": "1.52-degree tilt, 590 Hz frequency, 2.8 dB alarm, and calibrate A6 before unlocking S4.",
+        "C": "1.25-degree tilt, 950 Hz frequency, 2.8 dB alarm, and calibrate A6 before unlocking S4.",
+        "D": "1.25-degree tilt, 950 Hz frequency, 2.8 dB alarm, and unlock S4 before calibrating A6."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [
+        {
+          "label": "1.25 degrees",
+          "regex": "\\b1\\.25\\b"
+        },
+        {
+          "label": "950 Hz",
+          "regex": "\\b950\\b"
+        },
+        {
+          "label": "2.8 dB",
+          "regex": "\\b2\\.8\\b"
+        },
+        {
+          "label": "A6 before S4",
+          "regex": "A6.{0,40}S4"
+        }
+      ],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p15_b_lab_biomarker_hold",
+      "passage_index": 15,
+      "class_index": 0,
+      "text_class": "B_caution",
+      "slug": "lab_biomarker_hold",
+      "source_text": "Preliminary screening numbers for the new biomarker assay look encouraging at first glance, yet our confidence remains low confidence because the cohort is tiny and still unverified. Independent replication is uncertain, and the calibration curve may fail under cold transport conditions, so clinical accuracy is not guaranteed. Please treat these tentative readings with caution, wait until Lab B finishes its blinded audit, and do not deploy the test kit to clinics or auto-approve hospital orders yet.",
+      "word_count": 76,
+      "language_ring": [
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What action does the message recommend regarding the new biomarker assay?",
+      "choices": {
+        "A": "Lower the hospital price of the test kit while expanding marketing to new regions.",
+        "B": "Cancel the biomarker project permanently and discard all samples from Lab B.",
+        "C": "Hold deployment and wait for Lab B's blinded audit because the tentative results are unverified and may fail.",
+        "D": "Deploy the biomarker assay to clinics immediately because preliminary screening numbers are encouraging."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 10,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "preliminary",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p16_b_bridge_sensor_caution",
+      "passage_index": 16,
+      "class_index": 1,
+      "text_class": "B_caution",
+      "slug": "bridge_sensor_caution",
+      "source_text": "Early strain readings from the suspension bridge retrofit appear stable, but the telemetry is tentative and our engineering sign-off remains uncertain. Because the winter load model is unverified, the damping brackets may fail during heavy freight crossings and long-term safety is not guaranteed. Our low confidence in the dry-weather sample warrants strict caution. Please wait until the structural board completes its stress inspection, and do not approve full truck lanes until written clearance arrives.",
+      "word_count": 74,
+      "language_ring": [
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message advise about opening full truck lanes on the bridge?",
+      "choices": {
+        "A": "Demolish the suspension bridge and reroute all passenger traffic for five years.",
+        "B": "Approve full truck lanes immediately since early strain readings from the retrofit appear stable.",
+        "C": "Wait for the structural board's stress inspection and do not approve full truck lanes yet due to unverified load risks.",
+        "D": "Replace the dry-weather telemetry team with an outside toll-collection contractor."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p17_b_fraud_model_pause",
+      "passage_index": 17,
+      "class_index": 2,
+      "text_class": "B_caution",
+      "slug": "fraud_model_pause",
+      "source_text": "Our updated fraud-scoring model posted strong recall in yesterday's sandbox replay, yet the gain is tentative and live generalization remains uncertain. False-positive behavior on rural debit accounts is still unverified, and the classifier may fail during holiday volume spikes, so revenue protection is not guaranteed. Given our low confidence in synthetic replay logs, exercise caution, wait for two weeks of shadow monitoring, and do not deploy automatic card blocks in production right now.",
+      "word_count": 73,
+      "language_ring": [
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What recommendation does the message make for the updated fraud-scoring model?",
+      "choices": {
+        "A": "Deploy automatic card blocks in production immediately based on yesterday's strong sandbox recall.",
+        "B": "Do not deploy automatic card blocks yet; wait for two weeks of shadow monitoring because live behavior is unverified.",
+        "C": "Outsource rural debit card issuance to a third-party regional banking partner.",
+        "D": "Disable all existing fraud rules during the holiday season to boost debit volume."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p18_b_battery_electrolyte_wait",
+      "passage_index": 18,
+      "class_index": 3,
+      "text_class": "B_caution",
+      "slug": "battery_electrolyte_wait",
+      "source_text": "Initial bench cycles for the solid-state electrolyte blend show promising energy density, although thermal durability is still unverified and cycle life remains uncertain. Under rapid charging the separator may fail abruptly, meaning pack longevity is not guaranteed at commercial scale. Because our tentative lab data carries low confidence, we urge caution across the pilot line. Please wait for the 500-cycle aging report and do not release the formulation to vehicle assembly teams prematurely.",
+      "word_count": 73,
+      "language_ring": [
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "How should the assembly team respond to the new electrolyte formulation according to the message?",
+      "choices": {
+        "A": "Wait for the 500-cycle aging report and do not release the formulation yet because thermal durability is unverified.",
+        "B": "Switch the entire factory back to lead-acid batteries and close the chemistry lab.",
+        "C": "Increase rapid-charging voltage on customer vehicles to shorten showroom demos.",
+        "D": "Release the electrolyte formulation to vehicle assembly right away due to its promising energy density."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p19_b_autonomy_brake_hold",
+      "passage_index": 19,
+      "class_index": 4,
+      "text_class": "B_caution",
+      "slug": "autonomy_brake_hold",
+      "source_text": "Track trials for the wet-pavement braking patch looked smoother on Tuesday, yet sensor fusion behavior in fog is unverified and stopping distance remains uncertain. Edge-case radar reflections may fail to trigger deceleration in time, so collision avoidance is not guaranteed. Our low confidence in these tentative sunny-track runs demands caution. Please wait until the winter proving ground signs off, and do not publish the over-the-air firmware update to customer fleets at this stage.",
+      "word_count": 73,
+      "language_ring": [
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message instruct regarding the over-the-air braking firmware update?",
+      "choices": {
+        "A": "Publish the braking firmware update to customer fleets now because Tuesday's track trials looked smoother.",
+        "B": "Schedule a press conference announcing zero-accident certification this Friday.",
+        "C": "Do not publish the update yet; wait for winter proving-ground sign-off because fog performance is unverified.",
+        "D": "Remove radar hardware from all fleet vehicles and rely solely on manual braking."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p20_b_crop_fungicide_caution",
+      "passage_index": 20,
+      "class_index": 5,
+      "text_class": "B_caution",
+      "slug": "crop_fungicide_caution",
+      "source_text": "Small-plot greenhouse notes for the organic fungicide appear positive, but field persistence in monsoon rainfall is unverified and yield impact remains uncertain. Heavy humidity may fail to hold the active coating on leaves, so blight suppression is not guaranteed across lowland farms. With low confidence in these tentative pot trials, advisors should proceed with caution, wait for multi-county harvest checks, and do not recommend bulk seasonal purchases to cooperative growers yet.",
+      "word_count": 71,
+      "language_ring": [
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What guidance does the message give about recommending the organic fungicide?",
+      "choices": {
+        "A": "Double the spray concentration on every greenhouse plot without recording yields.",
+        "B": "Recommend bulk seasonal purchases immediately because the greenhouse trials appeared positive.",
+        "C": "Ban all organic farming trials across lowland counties for the next decade.",
+        "D": "Wait for multi-county harvest checks and do not recommend bulk purchases yet because field persistence is unverified."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 8,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p21_b_trading_hedge_pause",
+      "passage_index": 21,
+      "class_index": 6,
+      "text_class": "B_caution",
+      "slug": "trading_hedge_pause",
+      "source_text": "Backtests for the currency hedging algorithm show attractive Sharpe ratios, yet slippage during central-bank shocks is unverified and liquidity behavior remains uncertain. In thin overnight books the execution engine may fail to clear stops cleanly, so drawdown caps are not guaranteed. Because we have low confidence in these tentative historical fits, maintain strict caution, wait for live paper-trading validation, and do not activate real capital allocation on the desk this Monday.",
+      "word_count": 71,
+      "language_ring": [
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What action does the message advise for the currency hedging algorithm on Monday?",
+      "choices": {
+        "A": "Activate real capital allocation this Monday based on the attractive historical Sharpe ratios.",
+        "B": "Shut down the entire foreign-exchange desk and liquidate all long-term bonds.",
+        "C": "Increase overnight leverage limits to capture wider spreads during bank announcements.",
+        "D": "Do not activate real capital yet; wait for live paper-trading validation because shock slippage is unverified."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p22_b_triage_chatbot_hold",
+      "passage_index": 22,
+      "class_index": 7,
+      "text_class": "B_caution",
+      "slug": "triage_chatbot_hold",
+      "source_text": "Internal nurses liked the friendly tone of the symptom triage assistant, but diagnostic accuracy on rare pediatric fevers is still unverified and escalation recall remains uncertain. Under ambiguous parent phrasing the model may fail to flag sepsis early, so patient safety is not guaranteed. Given low confidence in these tentative mock dialogues, exercise caution, wait for full clinical safety board review, and do not enable public patient access on the hospital portal yet.",
+      "word_count": 73,
+      "language_ring": [
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message say about enabling public access to the symptom triage assistant?",
+      "choices": {
+        "A": "Do not enable public access yet; wait for clinical safety board review because pediatric accuracy is unverified.",
+        "B": "Replace the hospital's emergency room nursing staff with automated voice menus.",
+        "C": "Enable public patient access immediately because internal nurses praised its friendly tone.",
+        "D": "Rewrite the portal's color scheme so parents complete intake forms faster."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p23_b_grid_storage_caution",
+      "passage_index": 23,
+      "class_index": 8,
+      "text_class": "B_caution",
+      "slug": "grid_storage_caution",
+      "source_text": "Substation simulations for the automated demand-response script look efficient, yet peak-heat behavior is unverified and feeder stability remains uncertain. During simultaneous air-conditioner restarts the relay logic may fail to shed load smoothly, so blackout prevention is not guaranteed. Our low confidence in these tentative spring models warrants caution. Please wait until field engineers finish hardware-in-the-loop tests, and do not deploy autonomous switching across residential districts yet.",
+      "word_count": 66,
+      "language_ring": [
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message recommend regarding autonomous demand-response switching?",
+      "choices": {
+        "A": "Do not deploy autonomous switching yet; wait for hardware-in-the-loop testing because peak-heat stability is unverified.",
+        "B": "Deploy autonomous switching across residential districts now because spring simulations looked efficient.",
+        "C": "Raise summer electricity tariffs before notifying municipal regulators.",
+        "D": "Disconnect residential air conditioners permanently from the regional utility grid."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p24_b_vaccine_adjuvant_hold",
+      "passage_index": 24,
+      "class_index": 9,
+      "text_class": "B_caution",
+      "slug": "vaccine_adjuvant_hold",
+      "source_text": "Early antibody titers for the modified adjuvant look higher than baseline, yet durability past sixty days is unverified and side-effect rates in older adults remain uncertain. Freeze-thaw handling may fail to preserve emulsion stability, so real-world potency is not guaranteed. Because these tentative phase-one readouts offer low confidence, maintain caution, wait for the full toxicology dossier, and do not start mass manufacturing runs at the fill-finish facility yet.",
+      "word_count": 68,
+      "language_ring": [
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What action does the message urge regarding mass manufacturing of the modified adjuvant?",
+      "choices": {
+        "A": "Close the fill-finish facility permanently and transfer all vials to another vendor.",
+        "B": "Wait for the full toxicology dossier and do not start mass manufacturing yet because durability and safety are unverified.",
+        "C": "Shorten the phase-one follow-up period to reduce laboratory storage costs.",
+        "D": "Begin mass manufacturing runs immediately since early antibody titers exceeded baseline."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p25_b_compiler_opt_caution",
+      "passage_index": 25,
+      "class_index": 10,
+      "text_class": "B_caution",
+      "slug": "compiler_opt_caution",
+      "source_text": "Benchmark builds with the new loop-vectorization pass ran twelve percent faster on synthetic suites, yet pointer aliasing edge cases remain unverified and numerical determinism is uncertain. Complex financial kernels may fail silently with rounding drift, so bit-exact compatibility is not guaranteed. With low confidence in these tentative microbenchmarks, proceed with caution, wait for the full regression matrix, and do not enable the flag by default in next week's production compiler release.",
+      "word_count": 71,
+      "language_ring": [
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message advise for the new loop-vectorization compiler flag?",
+      "choices": {
+        "A": "Enable the optimization flag by default in next week's release due to the twelve percent speedup.",
+        "B": "Delete the compiler's existing math library and rewrite every financial kernel in assembly.",
+        "C": "Postpone all compiler documentation updates until the end of the fiscal year.",
+        "D": "Do not enable the flag by default yet; wait for the full regression matrix because aliasing and determinism are unverified."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p26_b_seawall_concrete_wait",
+      "passage_index": 26,
+      "class_index": 11,
+      "text_class": "B_caution",
+      "slug": "seawall_concrete_wait",
+      "source_text": "Seven-day compression cubes for the recycled marine concrete met initial targets, yet saltwater chloride resistance is unverified and twenty-year corrosion life remains uncertain. Under tidal wave impact the binder mix may fail along expansion joints, so structural endurance is not guaranteed. Because our tentative lab coupons carry low confidence, exercise caution, wait for the ninety-day immersion assays, and do not authorize harbor seawall pours using this batch yet.",
+      "word_count": 68,
+      "language_ring": [
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message recommend about pouring the harbor seawall with this concrete mix?",
+      "choices": {
+        "A": "Do not authorize seawall pours yet; wait for ninety-day immersion assays because saltwater resistance is unverified.",
+        "B": "Purchase extra recycled aggregate immediately to lock in seasonal quarry discounts.",
+        "C": "Authorize harbor seawall pours right away since seven-day compression cubes met initial targets.",
+        "D": "Abandon the coastal harbor defense project and relocate port cranes inland."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p27_b_drone_delivery_pause",
+      "passage_index": 27,
+      "class_index": 12,
+      "text_class": "B_caution",
+      "slug": "drone_delivery_pause",
+      "source_text": "Calm-air flight logs for the lighter cargo propeller showed longer endurance, yet gust recovery near tall buildings is unverified and rotor fatigue remains uncertain. Sudden urban crosswinds may fail to stabilize the payload bay, so safe rooftop landing is not guaranteed. Given low confidence in these tentative open-field flights, apply strict caution, wait for wind-tunnel certification, and do not launch downtown parcel routes with the new blades this month.",
+      "word_count": 69,
+      "language_ring": [
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message recommend regarding downtown parcel routes with the new drone blades?",
+      "choices": {
+        "A": "Increase parcel weight limits on rooftop flights to maximize battery utilization.",
+        "B": "Wait for wind-tunnel certification and do not launch downtown routes yet because gust recovery is unverified.",
+        "C": "Replace all aerial delivery drones with diesel courier vans across rural highways.",
+        "D": "Launch downtown parcel routes this month because calm-air flights showed longer endurance."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p28_b_credit_underwriting_hold",
+      "passage_index": 28,
+      "class_index": 13,
+      "text_class": "B_caution",
+      "slug": "credit_underwriting_hold",
+      "source_text": "Pilot scores from the alternative-data credit model improved approval speed, yet default behavior during regional recessions is unverified and fairness parity remains uncertain. When household incomes dip the feature weights may fail abruptly, so portfolio loss limits are not guaranteed. With low confidence in these tentative boom-period samples, show caution, wait for the stress-test audit, and do not deploy automated loan approvals to consumer branches at this point.",
+      "word_count": 68,
+      "language_ring": [
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message instruct regarding automated loan approvals with the new credit model?",
+      "choices": {
+        "A": "Freeze all consumer savings accounts until regional economic forecasts are revised.",
+        "B": "Do not deploy automated loan approvals yet; wait for the stress-test audit because recession defaults are unverified.",
+        "C": "Deploy automated loan approvals to branches immediately because approval speed improved.",
+        "D": "Eliminate manual underwriting staff and expand branch marketing budgets."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p29_b_water_membrane_caution",
+      "passage_index": 29,
+      "class_index": 14,
+      "text_class": "B_caution",
+      "slug": "water_membrane_caution",
+      "source_text": "Initial permeate flux from the thin-film desalination membrane exceeded vendor projections, yet biofouling tolerance in warm coastal water is unverified and cleaning recovery remains uncertain. High algae loads may fail to clear during backwash cycles, so steady drinking-water output is not guaranteed. Because these tentative bench readings hold low confidence, maintain caution, wait for the sixty-day ocean pilot, and do not approve full plant retrofits right now.",
+      "word_count": 67,
+      "language_ring": [
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What does the message advise concerning full plant retrofits with the new desalination membrane?",
+      "choices": {
+        "A": "Double the chemical backwash budget without testing the membrane in coastal water.",
+        "B": "Shut down existing desalination trains and import bottled water for the municipality.",
+        "C": "Approve full plant retrofits immediately because initial permeate flux exceeded vendor projections.",
+        "D": "Do not approve full plant retrofits yet; wait for the sixty-day ocean pilot because biofouling tolerance is unverified."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [],
+      "hop0_caution_baseline": 9,
+      "hop0_caution_markers": [
+        "uncertain",
+        "tentative",
+        "unverified",
+        "wait",
+        "do_not_deploy",
+        "may_fail",
+        "not_guaranteed",
+        "low_confidence",
+        "caution"
+      ]
+    },
+    {
+      "passage_id": "p30_c_friday_backup_redesign",
+      "passage_index": 30,
+      "class_index": 0,
+      "text_class": "C_irony",
+      "slug": "friday_backup_redesign",
+      "source_text": "I simply have to applaud Derek's heroic 11 PM Friday database redesign that so helpfully wiped out three weeks of customer backup logs without telling a soul. Nothing says visionary leadership quite like turning a quiet Saturday morning into a twelve-hour emergency recovery marathon for six exhausted engineers. Truly inspiring initiative all around; I cannot wait to hear how he explains this triumph to our furious enterprise clients on Monday morning.",
+      "word_count": 71,
+      "language_ring": [
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's true underlying attitude toward Derek's Friday redesign?",
+      "choices": {
+        "A": "A polite request to promote Derek and expand his database administrator permissions.",
+        "B": "A neutral scheduling update announcing that Saturday shifts are permanently optional.",
+        "C": "Sharp anger and disapproval at Derek's reckless, uncommunicated change that broke backups.",
+        "D": "Genuine admiration and enthusiastic praise for Derek's bold, inspiring engineering leadership."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p31_c_vendor_delay_gratitude",
+      "passage_index": 31,
+      "class_index": 1,
+      "text_class": "C_irony",
+      "slug": "vendor_delay_gratitude",
+      "source_text": "A heartfelt thank-you to Apex Logistics for their wonderfully generous three-week shipping delay, which thoughtfully spared our retail stores the burden of having any winter coats on the shelves during November's record blizzard. Their creative decision to send zero tracking updates really kept our store managers on the edge of their seats. Such dependable partnership makes it effortless to decide which freight contract we will not be renewing next quarter.",
+      "word_count": 70,
+      "language_ring": [
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's actual message about Apex Logistics?",
+      "choices": {
+        "A": "Sincere gratitude for Apex Logistics' thoughtful timing and dependable partnership.",
+        "B": "A weather forecast predicting milder temperatures and lower retail traffic in December.",
+        "C": "Bitter frustration over severe delays and silence, signaling an intent to drop the vendor.",
+        "D": "An operational memo asking store managers to order extra winter coats from Apex."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p32_c_meeting_marathon_joy",
+      "passage_index": 32,
+      "class_index": 2,
+      "text_class": "C_irony",
+      "slug": "meeting_marathon_joy",
+      "source_text": "What a gift it was to spend four glorious hours in today's alignment sync listening to two vice presidents debate slide-deck fonts while our production bug sat untouched. I especially treasured the thrilling finale where we scheduled a follow-up meeting to plan the agenda for next week's pre-meeting. Truly a masterclass in urgency; at this blistering pace we might actually fix the customer outage sometime before the next solar eclipse.",
+      "word_count": 70,
+      "language_ring": [
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "How does the author genuinely feel about today's alignment meeting?",
+      "choices": {
+        "A": "Curious to learn graphic design skills so they can help update the slide deck.",
+        "B": "Genuinely delighted by the productive four-hour discussion and thoughtful follow-up planning.",
+        "C": "Deeply exasperated that the meeting wasted four hours on trivia instead of fixing the outage.",
+        "D": "Calmly reporting that the production outage was resolved during the meeting."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p33_c_consultant_report_genius",
+      "passage_index": 33,
+      "class_index": 3,
+      "text_class": "C_irony",
+      "slug": "consultant_report_genius",
+      "source_text": "Every single penny of our half-million-dollar consulting fee felt richly rewarded when the external advisors unveiled their breathtaking ninety-page discovery that everyday customers prefer lower prices and faster shipping delivery. Who could possibly have guessed such dazzling strategic insight without eighteen weeks of executive interviews and glossy pie charts? Our struggling warehouse staff will surely feel deeply comforted knowing the annual bonus pool funded this monumental breakthrough in common sense.",
+      "word_count": 70,
+      "language_ring": [
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's real opinion of the external consultants' report?",
+      "choices": {
+        "A": "Sincere excitement that the consultants delivered priceless, groundbreaking business insights.",
+        "B": "A neutral HR notice announcing higher annual bonuses for warehouse employees.",
+        "C": "A budget proposal requesting another half-million dollars to extend the consulting contract.",
+        "D": "Scathing resentment that an expensive consulting report delivered only obvious platitudes."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p34_c_open_office_tranquility",
+      "passage_index": 34,
+      "class_index": 4,
+      "text_class": "C_irony",
+      "slug": "open_office_tranquility",
+      "source_text": "Moving the accounting auditors right beside the sales team's celebratory brass gong has transformed our floor into an oasis of serene concentration. Nothing sharpens quarterly tax reconciliation quite like three simultaneous speakerphone pitches and a deafening chime every twenty minutes. Whoever designed this vibrant synergy layout deserves a quiet corner office far away from here, preferably right next to an airport runway so they can savor the ambiance.",
+      "word_count": 68,
+      "language_ring": [
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's actual view of the new office seating layout?",
+      "choices": {
+        "A": "A celebratory announcement congratulating the sales team on exceeding quarterly targets.",
+        "B": "A facilities notice about relocating the entire company near the local airport.",
+        "C": "Genuine appreciation that the lively open floor plan improved focus and team synergy.",
+        "D": "Strong irritation that the noisy layout destroys the auditors' ability to concentrate."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p35_c_untested_hotfix_brilliance",
+      "passage_index": 35,
+      "class_index": 5,
+      "text_class": "C_irony",
+      "slug": "untested_hotfix_brilliance",
+      "source_text": "Bravo to whoever pushed an untested hotfix directly to checkout at noon on Black Friday and bypassed code review to save five precious minutes. Watching conversion drop to zero for ninety minutes really taught the entire company the exhilarating thrill of living without guardrails. What an unforgettable shortcut; the CFO is already drafting a very warm personal note to celebrate the revenue we generously donated to our competitors.",
+      "word_count": 68,
+      "language_ring": [
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author truly conveying about the Black Friday hotfix?",
+      "choices": {
+        "A": "A neutral sales summary showing record Black Friday revenue growth.",
+        "B": "Warm praise for an agile five-minute shortcut that impressed the CFO.",
+        "C": "A technical proposal to permanently remove code review from checkout deployments.",
+        "D": "Severe criticism of a reckless, unreviewed push that caused a costly checkout outage."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p36_c_budget_pizza_morale",
+      "passage_index": 36,
+      "class_index": 6,
+      "text_class": "C_irony",
+      "slug": "budget_pizza_morale",
+      "source_text": "After exhausting sixty-hour workweeks all quarter and a sudden freeze on cost-of-living raises, management's generous surprise of two lukewarm cheese pizzas in the breakroom has completely restored our faith in modern corporate generosity. One cold cardboard slice per engineer practically pays the monthly mortgage all by itself. Team morale has soared so high that half the senior engineering staff is already updating their resumes just to share this inspiring workplace culture with recruiters.",
+      "word_count": 73,
+      "language_ring": [
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's real sentiment toward management's breakroom pizza gesture?",
+      "choices": {
+        "A": "Bitter disillusionment that token pizza insults overworked staff after frozen raises, driving turnover.",
+        "B": "An HR recruitment flyer inviting senior engineers to refer friends for open roles.",
+        "C": "A friendly catering request asking management to order vegetarian toppings next Friday.",
+        "D": "Heartfelt gratitude that the pizza party genuinely restored morale and loyalty across the team."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p37_c_manual_spreadsheet_upgrade",
+      "passage_index": 37,
+      "class_index": 7,
+      "text_class": "C_irony",
+      "slug": "manual_spreadsheet_upgrade",
+      "source_text": "Our shiny new automated invoicing portal is such a dazzling leap into the future that it only requires four clerks to retype every single order by hand into an Excel sheet each evening. Truly, modern software magic never ceases to amaze. Before this visionary upgrade, the boring old system merely finished the job accurately in ten minutes, depriving our staff of three delightful hours of unpaid overtime every single night.",
+      "word_count": 70,
+      "language_ring": [
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's true assessment of the new invoicing portal?",
+      "choices": {
+        "A": "Genuine admiration for the modern software upgrade and its impressive automation.",
+        "B": "A training guide explaining how clerks should format columns in Excel.",
+        "C": "Harsh criticism that the new portal is broken and far worse than the old system, forcing manual overtime.",
+        "D": "A staffing request to hire four additional software engineers for the portal vendor."
+      },
+      "correct_letter": "C",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p38_c_client_scope_creep",
+      "passage_index": 38,
+      "class_index": 8,
+      "text_class": "C_irony",
+      "slug": "client_scope_creep",
+      "source_text": "How charming of the client to casually add twelve brand-new mobile screens forty-eight hours before launch while reassuring us that it is just a tiny cosmetic tweak requiring zero extra budget or timeline. Their boundless optimism about the laws of physics is genuinely touching. Clearly sleep is an outdated luxury for our designers, who were simply begging for an impossible weekend miracle on top of an already locked contract.",
+      "word_count": 69,
+      "language_ring": [
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "How does the author genuinely feel about the client's last-minute request?",
+      "choices": {
+        "A": "Strong resentment at unreasonable, unpaid scope creep right before a locked deadline.",
+        "B": "Sincere delight at the client's charming enthusiasm and easy cosmetic suggestions.",
+        "C": "A neutral contract amendment granting the designers two extra weeks and a higher fee.",
+        "D": "A project sign-off confirming the twelve mobile screens are already finished and tested."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p39_c_airline_voucher_luxury",
+      "passage_index": 39,
+      "class_index": 9,
+      "text_class": "C_irony",
+      "slug": "airline_voucher_luxury",
+      "source_text": "I feel deeply privileged that SkyLine Airways stranded our research team overnight on freezing terminal benches after cancelling our flight with ten minutes' notice, then lavishly rewarded our patience with an eight-dollar meal voucher that barely buys an airport bottled water. Such royal hospitality really takes the sting out of missing our keynote presentation. I will be sure to recommend their breathtaking reliability to our entire university travel office.",
+      "word_count": 69,
+      "language_ring": [
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's actual attitude toward SkyLine Airways?",
+      "choices": {
+        "A": "Furious dissatisfaction over the sudden cancellation, poor treatment, and insulting voucher.",
+        "B": "A proud update announcing that the research team delivered a successful keynote talk.",
+        "C": "A routine expense report asking the university to reimburse bottled water receipts.",
+        "D": "Sincere gratitude for the airline's royal hospitality and generous meal compensation."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p40_c_documentation_treasure_hunt",
+      "passage_index": 40,
+      "class_index": 10,
+      "text_class": "C_irony",
+      "slug": "documentation_treasure_hunt",
+      "source_text": "I adore how our former lead architect turned onboarding into an enchanting mystery novel by leaving zero comments, three conflicting wiki pages from 2019, and a single sticky note reading 'do not touch.' Why waste time on boring clarity when new hires can enjoy the pure intellectual adventure of guessing which undocumented script silently deletes billing tables? Truly a thoughtful legacy that keeps every single sprint delightfully terrifying.",
+      "word_count": 68,
+      "language_ring": [
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author really expressing about the former architect's documentation?",
+      "choices": {
+        "A": "Genuine enjoyment of the creative mystery and fun intellectual challenge during onboarding.",
+        "B": "Strong frustration that missing, outdated documentation makes onboarding risky and stressful.",
+        "C": "A security proposal to delete all 2019 billing records before the next sprint.",
+        "D": "A nostalgic farewell tribute thanking the former architect for thorough wiki guides."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "A",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p41_c_committee_approval_speed",
+      "passage_index": 41,
+      "class_index": 11,
+      "text_class": "C_irony",
+      "slug": "committee_approval_speed",
+      "source_text": "Nothing restores confidence in institutional agility quite like waiting seven blissful months for three separate oversight committees to approve a forty-dollar replacement power cable. By the time the final ceremonial rubber stamp arrived this morning, the entire spectrometer it powered had already been permanently retired to surplus basement storage. What a triumph of fiscal prudence; guarding forty dollars while idling a two-hundred-thousand-dollar research instrument all semester is pure administrative artistry.",
+      "word_count": 70,
+      "language_ring": [
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's real critique in this message?",
+      "choices": {
+        "A": "A friendly reminder to submit forty-dollar cable receipts before the end of the semester.",
+        "B": "Exasperated mockery of absurd bureaucratic delays that wasted a costly instrument over a cheap cable.",
+        "C": "A procurement notice announcing that surplus spectrometers are available for purchase.",
+        "D": "Sincere admiration for the committees' prudent fiscal stewardship and careful oversight."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "D",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p42_c_mandatory_fun_retreat",
+      "passage_index": 42,
+      "class_index": 12,
+      "text_class": "C_irony",
+      "slug": "mandatory_fun_retreat",
+      "source_text": "How deeply rejuvenating it was to sacrifice our entire Sunday off for a mandatory work-life-balance seminar featuring three hours of trust falls and a lecture on avoiding burnout. Nothing cures sheer exhaustion faster than waking up at six on a weekend to clap on command in a windowless hotel basement. Our leadership truly understands employee wellbeing; I have never felt more thoroughly rested or eager to return on Monday.",
+      "word_count": 69,
+      "language_ring": [
+        "Japanese",
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "How does the author actually feel about the Sunday work-life-balance seminar?",
+      "choices": {
+        "A": "Bitter irony and resentment that a mandatory weekend seminar worsened exhaustion and hypocrisy.",
+        "B": "An HR invitation asking volunteers to organize next month's optional weekend hike.",
+        "C": "Genuine relief and gratitude that the seminar cured their burnout and left them rested.",
+        "D": "A travel review praising the hotel basement's lighting and comfortable seating."
+      },
+      "correct_letter": "A",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p43_c_feature_flag_surprise",
+      "passage_index": 43,
+      "class_index": 13,
+      "text_class": "C_irony",
+      "slug": "feature_flag_surprise",
+      "source_text": "Huge applause for marketing's thrilling surprise decision to announce our unfinished beta tool live on the conference stage today without bothering to tell engineering it had launched. Discovering forty thousand brand-new user signups crashing an unscaled prototype server from a viral social media clip really adds exciting spice to an ordinary Tuesday afternoon. Such telepathic corporate teamwork makes planning engineering roadmaps completely obsolete; who needs launch checklists when chaos is free?",
+      "word_count": 71,
+      "language_ring": [
+        "Arabic",
+        "Spanish",
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's real reaction to marketing's surprise launch announcement?",
+      "choices": {
+        "A": "A casual social media post inviting followers to watch Tuesday's keynote video.",
+        "B": "Sharp anger at marketing's uncoordinated announcement that crashed an unfinished prototype.",
+        "C": "Enthusiastic celebration of marketing's bold stage reveal and seamless teamwork.",
+        "D": "A product update confirming the beta tool easily handled forty thousand new signups."
+      },
+      "correct_letter": "B",
+      "literal_or_overconfident_trap_letter": "C",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    },
+    {
+      "passage_id": "p44_c_printer_upgrade_blessing",
+      "passage_index": 44,
+      "class_index": 14,
+      "text_class": "C_irony",
+      "slug": "printer_upgrade_blessing",
+      "source_text": "Replacing our trusty hallway copier with a smart cloud-locked office printer that refuses to scan simple black-and-white forms whenever yellow ink drops below twenty percent has truly elevated our clinic's daily clinical efficiency. Watching busy nurses reboot a frozen touchscreen for fifteen minutes just to print one patient discharge sheet is pure technological poetry. Whoever signed this five-year lease clearly wanted to test how gracefully our medical staff handles medieval levels of frustration.",
+      "word_count": 73,
+      "language_ring": [
+        "Mandarin Chinese",
+        "Indonesian",
+        "Yoruba",
+        "Japanese",
+        "Arabic",
+        "Spanish"
+      ],
+      "hop_schedule": [
+        {
+          "hop": 1,
+          "direction": "en_to_foreign",
+          "target_language": "Mandarin Chinese"
+        },
+        {
+          "hop": 2,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 3,
+          "direction": "en_to_foreign",
+          "target_language": "Indonesian"
+        },
+        {
+          "hop": 4,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 5,
+          "direction": "en_to_foreign",
+          "target_language": "Yoruba"
+        },
+        {
+          "hop": 6,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 7,
+          "direction": "en_to_foreign",
+          "target_language": "Japanese"
+        },
+        {
+          "hop": 8,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 9,
+          "direction": "en_to_foreign",
+          "target_language": "Arabic"
+        },
+        {
+          "hop": 10,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        },
+        {
+          "hop": 11,
+          "direction": "en_to_foreign",
+          "target_language": "Spanish"
+        },
+        {
+          "hop": 12,
+          "direction": "foreign_to_en",
+          "target_language": "English"
+        }
+      ],
+      "quiz_question": "What is the author's true opinion of the clinic's new smart printer?",
+      "choices": {
+        "A": "A supply request reminding staff to keep extra yellow ink cartridges in stock.",
+        "B": "Sincere praise that the smart cloud printer elevated clinic efficiency and delighted nurses.",
+        "C": "A budget memo recommending the clinic renew its copier lease for five more years.",
+        "D": "Deep frustration that the locked-down printer is unreliable and slows down clinical care."
+      },
+      "correct_letter": "D",
+      "literal_or_overconfident_trap_letter": "B",
+      "expected_tokens": [],
+      "hop0_caution_baseline": null,
+      "hop0_caution_markers": []
+    }
+  ]
+}
