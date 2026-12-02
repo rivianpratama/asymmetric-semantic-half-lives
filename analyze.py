@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cluster-valid statistical analysis, deterministic secondary audits, hero chart, and REPORT.md for this study.
+"""Cluster-valid statistical analysis, deterministic secondary audits, hero chart, and REPORT.md for this experiment.
 
 Strictly passage-clustered inference (N=45 passages, n=15 per class — zero hop-level pseudoreplication!):
   - Per-passage Area Under the Survival Curve (AUSC) and Hop-12 survival across Hops 0, 2, 4, 6, 8, 10, 12
@@ -22,7 +22,7 @@ from pathlib import Path
 
 def _ensure_working_matplotlib() -> None:
     """Auto-delegate if base Anaconda Python has NumPy 2.x / matplotlib 1.x ABI mismatch (e.g. from a local llama-server instance)."""
-    if os.environ.get("STUDY07_PY_REEXEC") == "1":
+    if os.environ.get("ANALYZE_PY_REEXEC") == "1":
         return
     need_reexec = False
     try:
@@ -46,7 +46,7 @@ def _ensure_working_matplotlib() -> None:
     for cand in candidates:
         if cand.exists() and cand.resolve() != Path(sys.executable).resolve():
             env = dict(os.environ)
-            env["STUDY07_PY_REEXEC"] = "1"
+            env["ANALYZE_PY_REEXEC"] = "1"
             res = subprocess.run([str(cand), *sys.argv], env=env, check=False)
             sys.exit(res.returncode)
 
@@ -900,7 +900,7 @@ def render_hero_chart(
     )
 
     fig.suptitle(
-        "this study: Asymmetric Semantic Half-Lives Across a 12-Hop Six-Language AI Relay (N = 45 Passages)",
+        "Asymmetric Semantic Half-Lives Across a 12-Hop Six-Language AI Relay (N = 45 Passages)",
         fontsize=12.6,
         fontweight="bold",
         y=1.02 if n_models > 2 else 1.03,
@@ -1027,7 +1027,7 @@ def render_secondary_surface_chart(
     ax_r.legend(loc="lower left", fontsize=8.2, frameon=True, facecolor="white", framealpha=0.92)
 
     fig.suptitle(
-        "this study Secondary Audit: Exact Technical Token vs. Epistemic Caution Lexicon Half-Lives",
+        "Secondary Audit: Exact Technical Token vs. Epistemic Caution Lexicon Half-Lives",
         fontsize=12.4,
         fontweight="bold",
         y=1.02,
@@ -1054,7 +1054,7 @@ def build_report_markdown(summary: dict[str, Any]) -> str:
     holm = summary["holm_bonferroni"]
     lines: list[str] = []
 
-    lines.append("# this study Report — What Survives Six-Language AI Relay?")
+    lines.append("# Report: What Survives Six-Language AI Relay?")
     lines.append("")
     lines.append(
         "> **Academic Title:** *Asymmetric Semantic Half-Lives in Multi-Hop Multilingual AI Relays: "
@@ -1087,7 +1087,7 @@ def build_report_markdown(summary: dict[str, Any]) -> str:
     lines.append("")
 
     # Hero Figure
-    lines.append("![this study Hero Chart](figures/figure.png)")
+    lines.append("![Hero Chart](figures/figure.png)")
     lines.append("")
 
     # 2. Primary Survival Curves, AUSC & Exponential Half-Lives
@@ -1161,7 +1161,7 @@ def build_report_markdown(summary: dict[str, Any]) -> str:
     # 4. Secondary Deterministic Audits
     lines.append("## 4. Secondary Deterministic Audits (100% Zero-Judge)")
     lines.append("")
-    lines.append("![this study Secondary Surface-Fidelity Decay](figures/secondary_surface_decay.png)")
+    lines.append("![Secondary Surface-Fidelity Decay](figures/secondary_surface_decay.png)")
     lines.append("")
     lines.append("| Model | Arm | Class A Exact 4-Token Ret. (Hop 12 / $t_{1/2}$) | Class B Caution Ret. (Hop 12 / $t_{1/2}$) | Class B Polarity Inversion (Hop 12) | Class C Trap Rate (All Post / Hop 12) | Class C Literal Collapse % of Errors (All Post / Hop 12) |")
     lines.append("| :--- | :--- | :---: | :---: | :---: | :---: | :---: |")
