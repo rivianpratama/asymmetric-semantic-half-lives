@@ -724,28 +724,80 @@ def apply_holm_across_models(model_analyses: dict[str, dict[str, Any]]) -> dict[
     return families
 
 
+def _apply_figure_guide_rc() -> None:
+    """Apply clean academic figure styling (Arial, pure black axes, faint dashed grid, PDF fonttype 42)."""
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+            "font.size": 8.9,
+            "font.weight": "normal",
+            "axes.titlesize": 9.3,
+            "axes.titleweight": "normal",
+            "axes.titlepad": 5.5,
+            "axes.labelsize": 8.9,
+            "axes.labelweight": "normal",
+            "axes.labelcolor": "#000000",
+            "axes.edgecolor": "#000000",
+            "axes.linewidth": 0.85,
+            "axes.axisbelow": True,
+            "axes.facecolor": "#FFFFFF",
+            "figure.facecolor": "#FFFFFF",
+            "figure.titlesize": 10.6,
+            "figure.titleweight": "normal",
+            "xtick.labelsize": 8.1,
+            "ytick.labelsize": 8.1,
+            "xtick.color": "#000000",
+            "ytick.color": "#000000",
+            "xtick.major.width": 0.7,
+            "ytick.major.width": 0.7,
+            "xtick.major.size": 2.9,
+            "ytick.major.size": 2.9,
+            "xtick.direction": "out",
+            "ytick.direction": "out",
+            "grid.color": "#C4C4C4",
+            "grid.linestyle": "--",
+            "grid.linewidth": 0.55,
+            "legend.fontsize": 7.7,
+            "legend.frameon": True,
+            "legend.facecolor": "#FFFFFF",
+            "legend.edgecolor": "#CCCCCC",
+            "legend.framealpha": 1.0,
+            "legend.fancybox": False,
+            "patch.edgecolor": "#000000",
+            "patch.linewidth": 0.55,
+            "mathtext.fontset": "custom",
+            "mathtext.rm": "Arial",
+            "mathtext.it": "Arial:italic",
+            "mathtext.bf": "Arial:bold",
+            "pdf.fonttype": 42,
+            "ps.fonttype": 42,
+            "svg.fonttype": "none",
+        }
+    )
+
+
 def render_hero_chart(
     model_analyses: dict[str, dict[str, Any]],
     out_path: Path,
 ) -> None:
-    """Render publication-grade 300-DPI hero chart matching PLAN.md Section 8."""
+    """Render publication-grade 300-DPI hero chart + vector PDF (figure-guide standard)."""
     mkeys = [m for m in MODEL_ORDER if m in model_analyses]
     if not mkeys:
         return
 
-    plt.rcParams.update(
-        {
-            "font.family": "DejaVu Sans",
-            "font.size": 10,
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-        }
-    )
+    _apply_figure_guide_rc()
 
-    colors = {
-        "A_tech": "#1d4ed8",     # Cobalt blue — Technical Specs
-        "B_caution": "#d97706",  # Amber — Hedged Caution
-        "C_irony": "#dc2626",    # Crimson — Subtle Irony
+    # Colorblind-safe palette (cobalt, terracotta, deep indigo — zero red-green pairs)
+    line_colors = {
+        "A_tech": "#1b76d2",     # Cobalt — Exact Tech Specs
+        "B_caution": "#b85533",  # Dark terracotta — Hedged Caution
+        "C_irony": "#483e8c",    # Deep indigo — Subtle Irony
+    }
+    bar_colors = {
+        "A_tech": "#1b76d2",     # Cobalt
+        "B_caution": "#dc8969",  # Terracotta
+        "C_irony": "#483e8c",    # Deep indigo
     }
     markers = {
         "A_tech": "o",
@@ -754,24 +806,25 @@ def render_hero_chart(
     }
 
     n_models = len(mkeys)
-    fig = plt.figure(figsize=(16.8, 6.8 if n_models <= 2 else 8.8), dpi=300)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 1.05], wspace=0.42)
-
-    # Left composite: faceted survival curves (1x2 for 2 models, 2x2 for 3-4 models)
-    if n_models <= 2:
-        gs_left = gs[0].subgridspec(1, max(1, n_models), wspace=0.22)
-    else:
-        gs_left = gs[0].subgridspec(2, 2, wspace=0.24, hspace=0.34)
+    fig = plt.figure(figsize=(11.6, 4.95 if n_models > 2 else 3.85), dpi=300)
+    gs_left = (
+        fig.add_gridspec(1, max(1, n_models), left=0.055, right=0.515, top=0.83, bottom=0.22, wspace=0.14)
+        if n_models <= 2
+        else fig.add_gridspec(2, 2, left=0.055, right=0.505, top=0.85, bottom=0.19, wspace=0.16, hspace=0.40)
+    )
+    gs_right = fig.add_gridspec(1, 1, left=0.615, right=0.988, top=0.85, bottom=0.19)
 
     for idx, mkey in enumerate(mkeys):
-        if n_models <= 2:
-            ax = fig.add_subplot(gs_left[0, idx])
-        else:
-            ax = fig.add_subplot(gs_left[idx // 2, idx % 2])
+        ax = fig.add_subplot(gs_left[0, idx] if n_models <= 2 else gs_left[idx // 2, idx % 2])
         ma = model_analyses[mkey]
+        ax.grid(True, axis="y", ls="--", lw=0.55, color="#C4C4C4", zorder=0)
+        for sp in ax.spines.values():
+            sp.set_visible(True)
+            sp.set_color("#000000")
+            sp.set_linewidth(0.85)
 
         for cls in CLASS_ORDER:
-            col = colors[cls]
+            col = line_colors[cls]
             mk = markers[cls]
             rel = ma["survival_itt"][cls]["relay_6lang"]
             ctr = ma["survival_itt"][cls]["control_en"]
@@ -781,57 +834,76 @@ def render_hero_chart(
             hi_rel = np.array(rel["hop_ci_high"]) * 100.0
             y_ctr = np.array(ctr["hop_means"]) * 100.0
 
-            ax.fill_between(EVEN_HOPS, lo_rel, hi_rel, color=col, alpha=0.13, linewidth=0)
+            ax.fill_between(EVEN_HOPS, lo_rel, hi_rel, color=col, alpha=0.11, linewidth=0, zorder=1)
             ax.plot(
                 EVEN_HOPS,
                 y_rel,
                 color=col,
                 marker=mk,
-                linewidth=2.3,
-                markersize=5.5,
-                label=f"{CLASS_LABELS[cls]} (6-Lang)" if idx == 0 else None,
+                linewidth=1.7,
+                markersize=3.9,
+                markeredgecolor="#000000",
+                markeredgewidth=0.4,
+                label=f"{CLASS_LABELS[cls]} (6-lang)" if idx == 0 else None,
+                zorder=4,
             )
             ax.plot(
                 EVEN_HOPS,
                 y_ctr,
                 color=col,
                 linestyle="--",
-                linewidth=1.35,
-                alpha=0.55,
-                label=f"{CLASS_LABELS[cls]} (EN Ctrl)" if idx == 0 else None,
+                linewidth=1.1,
+                alpha=0.62,
+                label=f"{CLASS_LABELS[cls]} (EN ctrl)" if idx == 0 else None,
+                zorder=3,
             )
 
-        ax.axhline(25.0, color="#64748b", linestyle=":", linewidth=1.1, alpha=0.75)
-        ax.text(11.8, 27.0, "Chance (25%)", ha="right", va="bottom", fontsize=7.8, color="#475569")
-        ax.set_title(ma["short_label"], fontsize=11, fontweight="bold", pad=8)
+        ax.axhline(25.0, color="#5c6670", linestyle=":", linewidth=0.95, zorder=2)
+        ax.text(11.8, 27.5, "Chance (25%)", ha="right", va="bottom", fontsize=6.6, color="#595959")
+        ax.set_title(ma["short_label"], fontsize=8.8, fontweight="normal", pad=4.5)
         ax.set_xticks(EVEN_HOPS)
-        ax.set_ylim(15, 106)
-        ax.set_xlim(-0.4, 12.4)
-        ax.grid(axis="y", linestyle="-", alpha=0.18)
-        if idx % (2 if n_models > 2 else n_models) == 0:
-            ax.set_ylabel("Blind Quiz Survival S(h) [%]", fontsize=9.8, fontweight="bold")
-        ax.set_xlabel("Relay Hop h (Even English Checkpoints)", fontsize=9.2)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.set_ylim(0, 110)
+        ax.set_xlim(-0.5, 12.5)
+        is_left = idx % (2 if n_models > 2 else n_models) == 0
+        if is_left:
+            ax.set_ylabel("Blind quiz survival S(h) (%)", fontsize=8.3)
+        else:
+            ax.tick_params(axis="y", labelleft=False)
+        if n_models <= 2 or idx >= 2:
+            ax.set_xlabel("Relay hop h (even EN checkpoints)", fontsize=7.9)
 
-    # Shared legend above left panel
+    # Shared legend cleanly below left 2x2 grid
     handles, labels = fig.axes[0].get_legend_handles_labels()
     fig.legend(
         handles,
         labels,
-        loc="upper center",
-        bbox_to_anchor=(0.35, 0.99),
+        loc="lower center",
+        bbox_to_anchor=(0.28, 0.015),
         ncol=3,
-        frameon=False,
-        fontsize=8.3,
+        frameon=True,
+        edgecolor="#CCCCCC",
+        fontsize=6.9,
+        handlelength=1.7,
+        columnspacing=0.9,
+        borderpad=0.3,
     )
 
-    # Right Panel: Grouped horizontal bars of Hop-12 Retention + Fitted Half-Life + Literal-Collapse Callout
-    ax_r = fig.add_subplot(gs[1])
+    # Right panel: Grouped horizontal bars of Hop-12 Retention + Half-Life + Literal-Collapse
+    ax_r = fig.add_subplot(gs_right[0, 0])
+    ax_r.grid(True, axis="x", ls="--", lw=0.55, color="#C4C4C4", zorder=0)
+    for sp in ax_r.spines.values():
+        sp.set_visible(True)
+        sp.set_color("#000000")
+        sp.set_linewidth(0.85)
+
     y_base = np.arange(n_models) * 1.15
     bar_h = 0.28
     offsets = {"A_tech": -bar_h, "B_caution": 0.0, "C_irony": bar_h}
 
     for cls in CLASS_ORDER:
-        col = colors[cls]
+        bcol = bar_colors[cls]
+        lcol = line_colors[cls]
         vals_rel = [model_analyses[m]["survival_itt"][cls]["relay_6lang"]["hop12_mean"] * 100.0 for m in mkeys]
         vals_ctr = [model_analyses[m]["survival_itt"][cls]["control_en"]["hop12_mean"] * 100.0 for m in mkeys]
         ys = y_base + offsets[cls]
@@ -839,26 +911,27 @@ def render_hero_chart(
         bars = ax_r.barh(
             ys,
             vals_rel,
-            height=bar_h * 0.86,
-            color=col,
-            alpha=0.88,
-            edgecolor="white",
-            linewidth=0.6,
+            height=bar_h * 0.85,
+            color=bcol,
+            edgecolor="#000000",
+            linewidth=0.55,
             label=CLASS_LABELS[cls],
+            zorder=3,
         )
-        # Overlay EN->EN control diamond marker on same row
+        # Overlay EN->EN control diamond marker cleanly on same row
         ax_r.scatter(
             vals_ctr,
             ys,
             marker="D",
-            s=36,
-            facecolor="white",
-            edgecolor=col,
-            linewidth=1.5,
+            s=28,
+            facecolor="#FFFFFF",
+            edgecolor=lcol,
+            linewidth=1.35,
             zorder=5,
-            label="EN->EN Control (Hop 12)" if cls == "A_tech" else None,
+            label="EN→EN control (Hop 12)" if cls == "A_tech" else None,
         )
 
+        # Place label clearly PAST both bar end and control diamond — ZERO overlap!
         for i, (bar, mkey) in enumerate(zip(bars, mkeys)):
             rel_d = model_analyses[mkey]["survival_itt"][cls]["relay_6lang"]
             hl = rel_d["half_life_hops"]
@@ -871,43 +944,53 @@ def render_hero_chart(
                 ]
                 if lc is not None:
                     extra = f" | LC {lc*100:.0f}%"
+            x_txt = max(v, vals_ctr[i]) + 5.2
             ax_r.text(
-                min(103.0, max(v, vals_ctr[i]) + 2.2),
+                x_txt,
                 ys[i],
                 f"{v:.0f}% ({hl_txt}{extra})",
                 va="center",
                 ha="left",
-                fontsize=7.9,
-                color="#1e293b",
-                fontweight="bold" if cls == "C_irony" else "normal",
+                fontsize=7.0,
+                color="#000000",
+                fontweight="normal",
             )
 
-    ax_r.axvline(25.0, color="#64748b", linestyle=":", linewidth=1.1, alpha=0.8)
+    ax_r.axvline(25.0, color="#5c6670", linestyle=":", linewidth=0.95, zorder=2)
     ax_r.set_yticks(y_base)
-    ax_r.set_yticklabels([model_analyses[m]["short_label"] for m in mkeys], fontsize=9.5, fontweight="bold")
+    ax_r.set_yticklabels([model_analyses[m]["short_label"] for m in mkeys], fontsize=8.1, fontweight="normal")
     ax_r.invert_yaxis()
-    ax_r.set_xlim(0, 165)
+    ax_r.set_xlim(0, 178)
     ax_r.set_xticks([0, 25, 50, 75, 100])
-    ax_r.set_xlabel("Hop-12 Blind Quiz Survival [%]  (Bars = 6-Lang Relay, ◇ = EN->EN Ctrl)", fontsize=9.2, fontweight="bold")
-    ax_r.set_title("Hop-12 Survival, Half-Life (t½) & Irony Literal-Collapse (LC)", fontsize=10.8, fontweight="bold", pad=26)
-    ax_r.grid(axis="x", linestyle="-", alpha=0.18)
-    ax_r.legend(
-        loc="upper center",
-        bbox_to_anchor=(0.48, 1.065),
+    ax_r.set_xlabel("Hop-12 blind quiz survival (%)  [bars = 6-lang, $\\diamond$ = EN→EN ctrl]", fontsize=8.0)
+    ax_r.set_title("Hop-12 survival, half-life (t½) & irony literal-collapse (LC)", fontsize=9.0, fontweight="normal", pad=5.5)
+
+    r_handles, r_labels = ax_r.get_legend_handles_labels()
+    fig.legend(
+        r_handles,
+        r_labels,
+        loc="lower center",
+        bbox_to_anchor=(0.80, 0.015),
         ncol=2,
-        frameon=False,
-        fontsize=7.9,
+        frameon=True,
+        edgecolor="#CCCCCC",
+        fontsize=6.9,
+        handlelength=1.6,
+        columnspacing=1.0,
+        borderpad=0.3,
     )
 
     fig.suptitle(
-        "Asymmetric Semantic Half-Lives Across a 12-Hop Six-Language AI Relay (N = 45 Passages)",
-        fontsize=12.6,
-        fontweight="bold",
-        y=1.02 if n_models > 2 else 1.03,
+        "Asymmetric semantic half-lives across a 12-hop six-language AI relay (N = 45 passages)",
+        fontsize=10.6,
+        fontweight="normal",
+        color="#000000",
+        y=0.96,
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_png = out_path.with_suffix(".tmp.png")
-    fig.savefig(tmp_png, dpi=300, bbox_inches="tight", facecolor="white")
+    fig.savefig(tmp_png, dpi=300, bbox_inches="tight", pad_inches=0.05, facecolor="#FFFFFF")
+    fig.savefig(out_path.with_suffix(".pdf"), bbox_inches="tight", pad_inches=0.05, facecolor="#FFFFFF")
     plt.close(fig)
     from common import atomic_replace
     atomic_replace(tmp_png, out_path)
@@ -917,25 +1000,24 @@ def render_secondary_surface_chart(
     model_analyses: dict[str, dict[str, Any]],
     out_path: Path,
 ) -> None:
-    """Render companion chart of deterministic lexical/surface retention (Class A Exact Tokens vs Class B Caution)."""
+    """Render companion chart of deterministic lexical/surface retention (figure-guide standard)."""
     mkeys = [m for m in MODEL_ORDER if m in model_analyses]
     if not mkeys:
         return
 
-    n_models = len(mkeys)
-    fig = plt.figure(figsize=(16.8, 5.8 if n_models <= 2 else 8.8), dpi=300)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 0.98], wspace=0.42)
+    _apply_figure_guide_rc()
 
-    if n_models <= 2:
-        gs_left = gs[0].subgridspec(1, max(1, n_models), wspace=0.22)
-    else:
-        gs_left = gs[0].subgridspec(2, 2, wspace=0.24, hspace=0.38)
+    n_models = len(mkeys)
+    fig = plt.figure(figsize=(11.6, 4.95 if n_models > 2 else 3.85), dpi=300)
+    gs_left = (
+        fig.add_gridspec(1, max(1, n_models), left=0.055, right=0.515, top=0.83, bottom=0.22, wspace=0.14)
+        if n_models <= 2
+        else fig.add_gridspec(2, 2, left=0.055, right=0.505, top=0.84, bottom=0.19, wspace=0.16, hspace=0.45)
+    )
+    gs_right = fig.add_gridspec(1, 1, left=0.615, right=0.988, top=0.84, bottom=0.19)
 
     for idx, mkey in enumerate(mkeys):
-        if n_models <= 2:
-            ax = fig.add_subplot(gs_left[0, idx])
-        else:
-            ax = fig.add_subplot(gs_left[idx // 2, idx % 2])
+        ax = fig.add_subplot(gs_left[0, idx] if n_models <= 2 else gs_left[idx // 2, idx % 2])
         ma = model_analyses[mkey]
         sa = ma["secondary_audits"]
         hl_a = sa["class_A_exact_tokens"]["relay_6lang"]["half_life_hops"]
@@ -944,62 +1026,86 @@ def render_secondary_surface_chart(
         hl_a_s = f"{hl_a:.1f}h" if (hl_a is not None and hl_a <= 99.0) else ">99h"
         hl_b_s = f"{hl_b:.1f}h" if (hl_b is not None and hl_b <= 99.0) else ">99h"
 
+        ax.grid(True, axis="y", ls="--", lw=0.55, color="#C4C4C4", zorder=0)
+        for sp in ax.spines.values():
+            sp.set_visible(True)
+            sp.set_color("#000000")
+            sp.set_linewidth(0.85)
+
         for metric_label, col, mk, d_rel, d_ctr in [
-            ("Class A: Exact 4-Token Ret.", "#1d4ed8", "o", sa["class_A_exact_tokens"]["relay_6lang"], sa["class_A_exact_tokens"]["control_en"]),
-            ("Class B: Caution Lexicon Ret.", "#d97706", "s", sa["class_B_caution"]["relay_6lang"], sa["class_B_caution"]["control_en"]),
+            ("Class A: exact 4-token ret.", "#1b76d2", "o", sa["class_A_exact_tokens"]["relay_6lang"], sa["class_A_exact_tokens"]["control_en"]),
+            ("Class B: caution lexicon ret.", "#b85533", "s", sa["class_B_caution"]["relay_6lang"], sa["class_B_caution"]["control_en"]),
         ]:
             y_r = np.array(d_rel["hop_means"]) * 100.0
             lo_r = np.array(d_rel["hop_ci_low"]) * 100.0
             hi_r = np.array(d_rel["hop_ci_high"]) * 100.0
             y_c = np.array(d_ctr["hop_means"]) * 100.0
 
-            ax.fill_between(EVEN_HOPS, lo_r, hi_r, color=col, alpha=0.14, linewidth=0)
+            ax.fill_between(EVEN_HOPS, lo_r, hi_r, color=col, alpha=0.12, linewidth=0, zorder=1)
             ax.plot(
                 EVEN_HOPS,
                 y_r,
                 color=col,
                 marker=mk,
-                linewidth=2.3,
-                markersize=5.2,
-                label=f"{metric_label} (6-Lang)" if idx == 0 else None,
+                linewidth=1.7,
+                markersize=3.8,
+                markeredgecolor="#000000",
+                markeredgewidth=0.4,
+                label=f"{metric_label} (6-lang)" if idx == 0 else None,
+                zorder=4,
             )
             ax.plot(
                 EVEN_HOPS,
                 y_c,
                 color=col,
                 linestyle="--",
-                linewidth=1.4,
-                alpha=0.6,
-                label=f"{metric_label} (EN Ctrl)" if idx == 0 else None,
+                linewidth=1.15,
+                alpha=0.65,
+                label=f"{metric_label} (EN ctrl)" if idx == 0 else None,
+                zorder=3,
             )
 
         ax.set_title(
             f"{ma['short_label']}\nTech t½={hl_a_s} | Caution t½={hl_b_s} | Inv={pol_b:.0f}%",
-            fontsize=9.8,
-            fontweight="bold",
-            pad=6,
+            fontsize=8.0,
+            fontweight="normal",
+            pad=4.0,
         )
         ax.set_xticks(EVEN_HOPS)
-        ax.set_ylim(0, 108)
-        ax.set_xlim(-0.4, 12.4)
-        ax.set_xlabel("Relay Hop h (Even English Checkpoints)", fontsize=9.0)
-        if idx % (2 if n_models > 2 else n_models) == 0:
-            ax.set_ylabel("Exact Marker Retention [%]", fontsize=9.5, fontweight="bold")
-        ax.grid(axis="y", alpha=0.18)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.set_ylim(0, 110)
+        ax.set_xlim(-0.5, 12.5)
+        is_left = idx % (2 if n_models > 2 else n_models) == 0
+        if is_left:
+            ax.set_ylabel("Exact marker retention (%)", fontsize=8.3)
+        else:
+            ax.tick_params(axis="y", labelleft=False)
+        if n_models <= 2 or idx >= 2:
+            ax.set_xlabel("Relay hop h (even EN checkpoints)", fontsize=7.9)
 
     handles, labels = fig.axes[0].get_legend_handles_labels()
     fig.legend(
         handles,
         labels,
-        loc="upper center",
-        bbox_to_anchor=(0.35, 0.99),
+        loc="lower center",
+        bbox_to_anchor=(0.28, 0.015),
         ncol=2,
-        frameon=False,
-        fontsize=8.4,
+        frameon=True,
+        edgecolor="#CCCCCC",
+        fontsize=6.9,
+        handlelength=1.7,
+        columnspacing=1.0,
+        borderpad=0.3,
     )
 
-    # Right panel: Latin-square per-language single-round surface drop (averaged across all analyzed models)
-    ax_r = fig.add_subplot(gs[1])
+    # Right panel: Latin-square per-language single-round surface drop
+    ax_r = fig.add_subplot(gs_right[0, 0])
+    ax_r.grid(True, axis="x", ls="--", lw=0.55, color="#C4C4C4", zorder=0)
+    for sp in ax_r.spines.values():
+        sp.set_visible(True)
+        sp.set_color("#000000")
+        sp.set_linewidth(0.85)
+
     y = np.arange(len(LANGUAGES))
     avg_a = [
         float(np.mean([model_analyses[m]["language_attribution"][l]["mean_surface_delta_A_tokens"] * 100.0 for m in mkeys]))
@@ -1009,32 +1115,33 @@ def render_secondary_surface_chart(
         float(np.mean([model_analyses[m]["language_attribution"][l]["mean_surface_delta_B_caution"] * 100.0 for m in mkeys]))
         for l in LANGUAGES
     ]
-    ax_r.barh(y - 0.19, avg_a, height=0.35, color="#1d4ed8", alpha=0.88, label="Class A: Exact 4-Token Δ")
-    ax_r.barh(y + 0.19, avg_b, height=0.35, color="#d97706", alpha=0.88, label="Class B: Caution Lexicon Δ")
+    ax_r.barh(y - 0.19, avg_a, height=0.34, color="#1b76d2", edgecolor="#000000", lw=0.55, label="Class A: exact 4-token Δ", zorder=3)
+    ax_r.barh(y + 0.19, avg_b, height=0.34, color="#dc8969", edgecolor="#000000", lw=0.55, label="Class B: caution lexicon Δ", zorder=3)
     for i, (va, vb) in enumerate(zip(avg_a, avg_b)):
-        ax_r.text(va - 0.8 if va < 0 else va + 0.8, y[i] - 0.19, f"{va:+.1f} pp", va="center", ha="right" if va < 0 else "left", fontsize=8.0, color="#1e3a8a")
-        ax_r.text(vb - 0.8 if vb < 0 else vb + 0.8, y[i] + 0.19, f"{vb:+.1f} pp", va="center", ha="right" if vb < 0 else "left", fontsize=8.0, color="#92400e", fontweight="bold")
-    ax_r.axvline(0.0, color="#334155", linewidth=0.9)
+        ax_r.text(va - 0.8 if va < 0 else va + 0.8, y[i] - 0.19, f"{va:+.1f} pp", va="center", ha="right" if va < 0 else "left", fontsize=7.0, color="#000000")
+        ax_r.text(vb - 0.8 if vb < 0 else vb + 0.8, y[i] + 0.19, f"{vb:+.1f} pp", va="center", ha="right" if vb < 0 else "left", fontsize=7.0, color="#000000")
+    ax_r.axvline(0.0, color="#000000", linewidth=0.85, zorder=4)
     ax_r.set_yticks(y)
-    ax_r.set_yticklabels(LANGUAGES, fontsize=9.5, fontweight="bold")
+    ax_r.set_yticklabels(LANGUAGES, fontsize=8.2, fontweight="normal")
     ax_r.invert_yaxis()
-    min_x = min(min(avg_a), min(avg_b), -10.0) - 9.0
-    max_x = max(max(avg_a), max(avg_b), 2.0) + 6.0
+    min_x = min(min(avg_a), min(avg_b), -10.0) - 9.5
+    max_x = max(max(avg_a), max(avg_b), 2.0) + 6.5
     ax_r.set_xlim(min_x, max_x)
-    ax_r.set_xlabel("Mean Single-Round Surface Change [pp]\n(Latin-Square Unconfounded, Mean Across Models)", fontsize=9.2, fontweight="bold")
-    ax_r.set_title("Per-Language Single-Round Surface Drop", fontsize=10.8, fontweight="bold", pad=10)
-    ax_r.grid(axis="x", alpha=0.18)
-    ax_r.legend(loc="lower left", fontsize=8.2, frameon=True, facecolor="white", framealpha=0.92)
+    ax_r.set_xlabel("Mean single-round surface change (pp)\n(Latin-square balanced, mean across models)", fontsize=8.0)
+    ax_r.set_title("Per-language single-round surface drop", fontsize=9.0, fontweight="normal", pad=5.5)
+    ax_r.legend(loc="lower center", bbox_to_anchor=(0.5, -0.25), ncol=2, fontsize=6.9, frameon=True, edgecolor="#CCCCCC")
 
     fig.suptitle(
-        "Secondary Audit: Exact Technical Token vs. Epistemic Caution Lexicon Half-Lives",
-        fontsize=12.4,
-        fontweight="bold",
-        y=1.02,
+        "Secondary audit: exact technical token vs. epistemic caution lexicon half-lives",
+        fontsize=10.5,
+        fontweight="normal",
+        color="#000000",
+        y=0.96,
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_png = out_path.with_suffix(".tmp.png")
-    fig.savefig(tmp_png, dpi=300, bbox_inches="tight", facecolor="white")
+    fig.savefig(tmp_png, dpi=300, bbox_inches="tight", pad_inches=0.05, facecolor="#FFFFFF")
+    fig.savefig(out_path.with_suffix(".pdf"), bbox_inches="tight", pad_inches=0.05, facecolor="#FFFFFF")
     plt.close(fig)
     from common import atomic_replace
     atomic_replace(tmp_png, out_path)
